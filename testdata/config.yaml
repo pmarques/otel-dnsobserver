@@ -1,0 +1,6 @@
+dns_observer:
+dns_observer/all_settings:
+  hostnames:
+    - _http._tcp.myservice.example.com
+    - _grpc._tcp.myservice.example.com
+  refresh_interval: 20s

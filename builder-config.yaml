@@ -1,0 +1,17 @@
+# Example OpenTelemetry Collector Builder config to try the extension locally.
+# Usage: make build   (or: ocb --config builder-config.yaml)
+dist:
+  name: otelcol-dnsobserver
+  output_path: ./dist
+
+extensions:
+  - gomod: github.com/pmarques/otel-dnsobserver v0.0.0
+    name: dnsobserver
+    path: .
+
+receivers:
+  - gomod: github.com/open-telemetry/opentelemetry-collector-contrib/receiver/receivercreator v0.166.0
+  - gomod: github.com/open-telemetry/opentelemetry-collector-contrib/receiver/httpcheckreceiver v0.166.0
+
+exporters:
+  - gomod: go.opentelemetry.io/collector/exporter/debugexporter v0.167.0
